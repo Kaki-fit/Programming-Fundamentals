@@ -19,7 +19,7 @@ static char	*extraire_line(char *reste)
 	if (!reste || !reste[0])
 		return (NULL);
 	len = 0;
-	while (reste[len] && reste[len] != '\n')
+	while (reste[len] && reste[len] != ')')
 		len++;
 	if (reste[len] == '\n')
 		len++;
@@ -87,4 +87,20 @@ char	*get_next_line(int fd)
 	ligne = extraire_line(reste);
 	reste = maj_reste(reste);
 	return (ligne);
+}
+
+#include <fcntl.h>
+#include <unistd.h>
+
+int main (void)
+{
+	int fd = open("test.txt", O_RDONLY);
+	char *line;
+	
+	while((line = get_next_line(fd)) != NULL)
+	{
+		printf("%s", line);
+		free(line);
+	}
+	close(fd);
 }
